@@ -5,8 +5,16 @@
  if (!host) return;
  const listLink = document.querySelector('[data-pin-list-link]');
  listLink?.addEventListener('click', () => { const list = document.getElementById('saved-pins'); if (list) list.open = true; });
+ const listRows = [...(document.querySelectorAll?.('[data-map-list-group]') || [])];
+ const more = document.querySelector('[data-map-more]');
+ const area = document.querySelector('[data-map-group]');
+ let limit = 10;
+ const updateList = () => { const matches = listRows.filter(row => !area || area.value === 'all' || row.dataset.mapListGroup === area.value); listRows.forEach(row => { row.hidden = !matches.includes(row) || matches.indexOf(row) >= limit; }); if (more) { more.hidden = matches.length <= limit; more.textContent = `Show all ${matches.length} places`; } };
+ more?.addEventListener('click', () => { limit = listRows.length; updateList(); });
+ area?.addEventListener('change', () => { limit = 10; updateList(); });
+ updateList();
  const status = document.querySelector('[data-basemap-status]');
- if (status) status.textContent = 'Use the saved-place list above as the primary way to choose a place and open directions.';
+ if (status) status.textContent = 'Pick an area, then a place. Each place opens in Google Maps.';
  try {
   const response = await fetch(`assets/${host.dataset.map}.json`);
   if (!response.ok) throw new Error('Local data unavailable');
@@ -16,6 +24,7 @@
   function update() {
    const shown = pins.filter(locationPin => !select || select.value === 'all' || locationPin.group === select.value);
    for (const row of (document.querySelectorAll?.('[data-map-list-group]') || [])) row.hidden = Boolean(select && select.value !== 'all' && row.dataset.mapListGroup !== select.value);
+   updateList();
    const svg = make('svg'); svg.setAttribute('viewBox','0 0 800 400'); svg.setAttribute('role','img'); svg.setAttribute('aria-label',`${shown.length} saved locations. Use the saved-place list above for names and directions.`);
    if (shown.length) {
     const xs=shown.map(p=>p.lng), ys=shown.map(p=>p.lat);
@@ -39,5 +48,5 @@
    const count=document.querySelector('[data-map-count]'); if(count)count.textContent=`${shown.length} ${shown.length === 1 ? 'pin' : 'pins'}`;
   }
   select?.addEventListener('change',update); update();
- } catch (_) { host.textContent='Saved locations could not load. Use the complete saved pin list below.'; }
+ } catch (_) { host.textContent='Saved locations could not load. Use the saved-place list above.'; }
 })();
