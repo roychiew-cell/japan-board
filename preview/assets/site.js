@@ -35,7 +35,7 @@ for (const scope of document.querySelectorAll('[data-place-list]')) {
       head.hidden = group.length > 0 && group.every(row => row.hidden);
     }
   };
-  buttons.forEach(button => button.addEventListener('click', event => { event?.preventDefault?.(); category = button.dataset.filter; visibleLimit = scope.dataset?.categoryFullDetails ? rows.length : initialLimit; if (scope.dataset?.categoryFullDetails) rows.forEach(row => { row.open = category !== 'all'; }); if (picker) picker.value = ''; update(); }));
+  buttons.forEach(button => button.addEventListener('click', event => { event?.preventDefault?.(); category = button.dataset.filter; visibleLimit = scope.dataset?.categoryFullDetails ? rows.length : initialLimit; if (scope.dataset?.categoryFullDetails) rows.forEach(row => { row.open = false; }); if (picker) picker.value = ''; update(); }));
   if (categorySelect) categorySelect.addEventListener('change', () => {
     category = categorySelect.value; visibleLimit = initialLimit;
     if (picker) picker.value = '';
