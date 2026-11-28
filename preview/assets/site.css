@@ -515,6 +515,44 @@ body[data-page="stay-hotel-nagoya.html"] .hero img{object-position:top}
 .booking-facts th{color:var(--muted);font-size:14px;margin-bottom:4px}
 .flight-route{display:block;margin-top:6px}
 
+/* S22: compact answer rows and consistent disclosure actions. */
+.home-route .panel{align-self:start}
+.accordion > summary::after,.notes > summary::after,.task-row > summary::after{content:" Details";font-size:13px;color:var(--muted)}
+.accordion[open] > summary::after,.notes[open] > summary::after,.task-row[open] > summary::after{content:" Hide details"}
+.place > summary::after{content:none}
+.place > summary .toggle{font-size:0}
+.place > summary .toggle::after{content:"Details";font-size:12px}
+.place[open] > summary .toggle::after{content:"Hide details"}
+.weather-row > summary::after{content:"Details";grid-column:1/-1;justify-self:end}
+.weather-row[open] > summary::after{content:"Hide details"}
+.todo-item{padding:2px 0;grid-template-columns:minmax(0,1fr) auto}
+.todo-item > label{padding:4px 0}
+.todo-item > .task-when{grid-column:1;grid-row:2;margin:0 0 0 32px;font-size:12px;align-self:center}
+.todo-item > details{display:contents;margin:0}
+.todo-item > details > summary{grid-column:2;grid-row:2;margin:0;justify-self:end;font-size:0;min-height:44px;display:flex;align-items:center}
+.todo-item > details > summary::after{content:"Details";font-size:12px}
+.todo-item > details[open] > summary::after{content:"Hide details"}
+.todo-item > details > .detail-body{grid-column:1/-1}
+.booking-list > details > summary > .status,.task-row > summary > .status{display:block;margin-top:6px;width:fit-content}
+.subtabs{mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 18px),transparent);padding-right:18px}
+.subtabs.at-scroll-end{mask-image:none}
+.cost-list{margin:24px 0}
+.cost-list > details,.cost-subtotal{border-bottom:1px solid var(--rule);padding:12px 0}
+.cost-list summary,.cost-subtotal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 16px;font-size:14px}
+.cost-list summary::after{grid-column:1/-1;justify-self:end}
+.cost-dates{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.car-secondary{margin:8px 0}.car-secondary > summary{padding:12px 0}
+.map-heading{font-size:20px;margin-top:24px}
+.kitty-more{margin-top:8px}
+@media(max-width:639px){
+ .cost-list summary,.cost-subtotal{grid-template-columns:1fr;gap:4px}
+ body[data-page="eat.html"] .photo-index-card{padding:6px 0;gap:4px 12px}
+ body[data-page="eat.html"] .photo-index-card figcaption{font-size:11px!important;line-height:1.35!important;white-space:normal}
+ body[data-page="eat.html"] .compact-index{gap:0}
+ body[data-page="do-hello-kitty.html"] main > section{margin-top:24px}
+ body[data-page="do-hello-kitty.html"] .place > summary{padding:8px 0}
+}
+
 /* S8: final print palette overrides both screen colour preferences. */
 @media print{
  :root{--accent:#1a1d21;--accent-ink:#1a1d21;--bg:#ffffff;--info:#1a1d21;--ink:#1a1d21;--ink-2:#1a1d21;--link:#1a1d21;--muted:#1a1d21;--ok:#1a1d21;--open:#1a1d21;--rule:#1a1d21;--rule-strong:#1a1d21;--sunk:#ffffff;--surface:#ffffff;--warn:#1a1d21;color-scheme:light}

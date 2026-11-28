@@ -117,3 +117,11 @@ if (tripDays.length) {
  const next = tripDays.find(day => day.dataset.date >= today);
  if (next) next.classList.add('next');
 }
+
+// Fade only while more sub-navigation remains to the right.
+for (const nav of document.querySelectorAll('.subtabs')) {
+  const updateFade = () => nav.classList.toggle('at-scroll-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+  nav.addEventListener('scroll', updateFade, {passive:true});
+  window.addEventListener('resize', updateFade);
+  updateFade();
+}

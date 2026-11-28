@@ -6,7 +6,7 @@
  const listLink = document.querySelector('[data-pin-list-link]');
  listLink?.addEventListener('click', () => { const list = document.getElementById('saved-pins'); if (list) list.open = true; });
  const status = document.querySelector('[data-basemap-status]');
- if (status) status.textContent = 'Use the saved-place list below as the primary way to choose a place and open directions.';
+ if (status) status.textContent = 'Use the saved-place list above as the primary way to choose a place and open directions.';
  try {
   const response = await fetch(`assets/${host.dataset.map}.json`);
   if (!response.ok) throw new Error('Local data unavailable');
@@ -15,7 +15,8 @@
   const make = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
   function update() {
    const shown = pins.filter(locationPin => !select || select.value === 'all' || locationPin.group === select.value);
-   const svg = make('svg'); svg.setAttribute('viewBox','0 0 800 400'); svg.setAttribute('role','img'); svg.setAttribute('aria-label',`${shown.length} saved locations. Use the locationPin list for names and directions.`);
+   for (const row of (document.querySelectorAll?.('[data-map-list-group]') || [])) row.hidden = Boolean(select && select.value !== 'all' && row.dataset.mapListGroup !== select.value);
+   const svg = make('svg'); svg.setAttribute('viewBox','0 0 800 400'); svg.setAttribute('role','img'); svg.setAttribute('aria-label',`${shown.length} saved locations. Use the saved-place list above for names and directions.`);
    if (shown.length) {
     const xs=shown.map(p=>p.lng), ys=shown.map(p=>p.lat);
     const left=Math.min(...xs), right=Math.max(...xs), top=Math.max(...ys), bottom=Math.min(...ys);
